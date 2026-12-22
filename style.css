@@ -554,3 +554,56 @@ p {
         padding: 50px 5%;
     }
 }
+
+/* طراحی گزینه فصل‌ها */
+.season-item {
+    background-color: #0b1120;
+    border: 1px solid #34516e;
+    border-radius: 12px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+/* عنوان فصل */
+.season-item summary {
+    color: #38bdf8;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* علامت باز و بسته شدن */
+.season-item summary::after {
+    content: "＋";
+    float: left;
+    color: #38bdf8;
+}
+
+.season-item[open] summary::after {
+    content: "－";
+}
+
+/* محتوای داخل فصل */
+.season-content {
+    background-color: #14243a;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 10px;
+    text-align: right;
+}
+
+/* عنوان داخل فصل */
+.season-content h4 {
+    color: #38bdf8;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* متن داخل فصل */
+.season-content p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 2;
+}
