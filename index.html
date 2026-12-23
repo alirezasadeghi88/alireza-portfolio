@@ -27,6 +27,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         <ul class="nav-links">
             <li><a href="#home">خانه</a></li>
             <li><a href="#about">درباره من</a></li>
+            <li><a href="#goals">اهداف من</a></li>
             <li><a href="#experience">سوابق داوری</a></li>
             <li><a href="#gallery">گالری تصاویر</a></li>
             <li><a href="#skills">توانایی‌ها</a></li>
@@ -290,6 +291,26 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </section>
 
+
+<section id="goals" class="goals-section">
+
+    <h2>اهداف و چشم‌انداز داوری</h2>
+
+    <p>
+        هدف من پیشرفت مستمر در مسیر داوری فوتبال،
+        افزایش دانش و شناخت دقیق‌تر قوانین بازی
+        و کسب تجربه‌های ارزشمند در مسابقات مختلف است.
+    </p>
+
+    <p>
+        تلاش می‌کنم با تمرکز، دقت، مسئولیت‌پذیری
+        و یادگیری مداوم، توانایی‌های داوری خود را ارتقا دهم
+        و در آینده به سطوح بالاتر داوری دست پیدا کنم.
+    </p>
+
+</section>
+
+
     <!-- توانایی ها -->
   <section id="skills" class="skills-section">
 
@@ -402,6 +423,33 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         © 2026 تمامی حقوق محفوظ است.
     </p>
 </footer>
+
+
+
+<script>
+    const sections = document.querySelectorAll("section");
+
+    sections.forEach((section) => {
+        section.classList.add("reveal-section");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    sections.forEach((section) => {
+        observer.observe(section);
+    });
+</script>
+
+
 </body>
 </html>
 

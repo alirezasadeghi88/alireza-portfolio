@@ -668,3 +668,199 @@ p {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* بخش اهداف و چشم‌انداز */
+.goals-section {
+    padding: 70px 8%;
+    text-align: center;
+    background-color: #101b2d;
+    border-top: 1px solid #263d58;
+}
+
+.goals-section h2 {
+    color: #38bdf8;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.goals-section p {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 2.2;
+    max-width: 850px;
+    margin: 15px auto;
+    text-align: justify;
+}
+
+
+/* انیمیشن ظاهر شدن بخش‌ها */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* وقتی بخش وارد محدوده دید می‌شود */
+.reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* رعایت تنظیمات کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* انیمیشن ورود عکس اصلی */
+.photo-frame {
+    animation: photoEntrance 1.2s ease-out both;
+}
+
+/* حرکت آرام و شناور عکس */
+.photo-frame img {
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+/* ورود عکس از پایین */
+@keyframes photoEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حرکت شناور */
+@keyframes photoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* غیرفعال‌سازی حرکت برای افرادی که ترجیح می‌دهند */
+@media (prefers-reduced-motion: reduce) {
+    .photo-frame,
+    .photo-frame img {
+        animation: none;
+    }
+}
+
+
+/* انیمیشن کارت بالایی */
+.top-card {
+    animation: cardTop 1s ease-out 0.4s both;
+}
+
+/* انیمیشن کارت پایینی */
+.bottom-card {
+    animation: cardBottom 1s ease-out 0.7s both;
+}
+
+/* ورود کارت از بالا */
+@keyframes cardTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ورود کارت از پایین */
+@keyframes cardBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حرکت ظریف هنگام قرار گرفتن موس */
+.photo-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-card,
+    .bottom-card {
+        animation: none;
+    }
+
+    .photo-card {
+        transition: none;
+    }
+}
+
+
+/* انیمیشن گزینه‌های منو */
+.nav-links a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* خط زیر گزینه‌های منو */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background-color: #38bdf8;
+    transition: width 0.3s ease;
+}
+
+/* هنگام قرار گرفتن موس */
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-links a,
+    .nav-links a::after {
+        transition: none;
+    }
+}
+
+
+/* حرکت نرم بین بخش‌های سایت */
+html {
+    scroll-behavior: smooth;
+}
+
+/* رعایت تنظیمات کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
