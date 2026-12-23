@@ -607,3 +607,64 @@ p {
     font-size: 15px;
     line-height: 2;
 }
+
+/* بخش گالری تصاویر */
+.gallery-section {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+/* عنوان گالری */
+.gallery-section h2 {
+    color: #38bdf8;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* توضیحات گالری */
+.gallery-intro {
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    line-height: 2;
+}
+
+/* چیدمان تصاویر */
+.match-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* طراحی هر عکس */
+.match-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #34516e;
+    transition: 0.4s ease;
+}
+
+/* انیمیشن هنگام حرکت موس */
+.match-gallery img:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+}
+
+/* نمایش در موبایل */
+@media (max-width: 700px) {
+    .match-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .match-gallery img {
+        height: 170px;
+    }
+}
+
+@media (max-width: 450px) {
+    .match-gallery {
+        grid-template-columns: 1fr;
+    }
+}
